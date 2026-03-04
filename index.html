@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ℓσνє ℛ𝒶𝓎𝒶𝓃 ❤️</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Amiri&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffd700;--pink:#ff6b9d;--deep-blue:#020617;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;}
+body{font-family:'Cairo',sans-serif;background:var(--deep-blue);display:flex;justify-content:center;align-items:center;}
+.app{width:100%;height:100%;background:rgba(0,0,0,0.4);position:relative;overflow:hidden;border:1px solid rgba(255,215,0,0.15);backdrop-filter:blur(35px);}
+.lock-screen{position:absolute;inset:0;background:#000;z-index:1000;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:1s;}
+.lock-screen.unlocked{transform:scale(1);opacity:0;pointer-events:none;}
+.main-content{padding:20px;height:100%;overflow-y:auto;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;}
+.name-header{font-family:'Cinzel',serif;font-size:clamp(30px,8vw,50px);color:var(--gold);text-shadow:0 0 25px var(--gold);cursor:pointer;}
+.timer-card{background:rgba(255,255,255,0.03);padding:15px;border-radius:25px;border:1px solid rgba(255,215,0,0.1);margin:15px 0;color:var(--gold);}
+.btn-list{display:flex;flex-direction:column;gap:14px;margin-bottom:25px;width:100%;}
+.main-btn{width:100%;padding:clamp(12px,2.5vw,18px);border-radius:22px;border:1px solid rgba(255,215,0,0.2);background:rgba(255,255,255,0.07);color:#fff;font-family:'Amiri',serif;font-weight:bold;font-size:clamp(16px,4vw,22px);cursor:pointer;transition:0.3s;display:flex;align-items:center;justify-content:center;gap:12px;font-style:italic;}
+.btn-gold{background:linear-gradient(45deg,#b8860b,#ffd700);color:#000;border:none;}
+.music-ui{background:rgba(0,0,0,0.95);width:100%;padding:25px;border-radius:35px 35px 0 0;position:absolute;bottom:-100%;left:0;z-index:2000;transition:0.5s ease;border-top:1px solid var(--gold);}
+.music-ui.open{bottom:0;}
+.progress-container{width:100%;height:6px;background:#333;border-radius:10px;margin:15px 0;cursor:pointer;position:relative;}
+.progress-bar{height:100%;background:var(--pink);border-radius:10px;width:0%;}
+.album-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px;width:100%;}
+.photo-card{width:100%;height:150px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);position:relative;}
+.photo-card img{width:100%;height:100%;object-fit:cover;}
+.del-btn{position:absolute;top:5px;right:5px;background:rgba(255,0,0,0.8);color:white;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:10px;display:flex;align-items:center;justify-content:center;z-index:5;}
+#matrixCanvas{position:absolute;inset:0;z-index:100;pointer-events:none;}
+#heartText{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);z-index:101;display:none;text-align:center;pointer-events:none;}
+#heartText h1{font-family:'Cinzel';color:var(--gold);font-size:40px;}
+#heartText h2{font-family:'Great Vibes';color:var(--pink);font-size:45px;}
+.love-bubble{position:absolute;padding:12px 25px;border-radius:25px;background:var(--pink);color:white;font-weight:bold;font-size:15px;pointer-events:none;z-index:3000;animation:floatUpFade 3s forwards;text-align:center;min-width:200px;box-shadow:0 10px 20px rgba(0,0,0,0.3);}
+@keyframes floatUpFade{0%{transform:translate(-50%,0) scale(0.5);opacity:0;}20%{opacity:1;}100%{transform:translate(-50%,-300px) scale(1.1);opacity:0;}}
+.global-love{position:absolute;font-weight:bold;color:var(--gold);pointer-events:none;z-index:3000;animation:starBurst 2s forwards;text-shadow:0 0 15px var(--gold);font-size:22px;white-space:nowrap;}
+@keyframes starBurst{0%{transform:translate(-50%,-50%) scale(0);opacity:1;}100%{transform:translate(-50%,-50%) scale(2.5);opacity:0;}}
+</style>
+</head>
+<body>
+<div class="app">
+  <canvas id="matrixCanvas"></canvas>
+  <div id="heartText">
+    <h1>FOREVER</h1>
+    <h2>Love Rayan</h2>
+  </div>
+
+  <div class="lock-screen" id="lockScreen">
+    <div style="font-size:65px;color:var(--gold);margin-bottom:25px;"><i class="fas fa-heart"></i></div>
+    <input type="password" id="pass" placeholder="كلمة السر (rayan)" style="background:transparent;border:1px solid var(--gold);color:#fff;padding:15px;border-radius:30px;text-align:center;outline:none;width:75%;">
+    <button onclick="unlock()" style="background:none;border:none;color:var(--gold);font-family:'Great Vibes';font-size:42px;margin-top:25px;cursor:pointer;">ℛ𝒶𝓎𝒶𝓃</button>
+  </div>
+
+  <div class="main-content" id="mainPage" style="display:none;">
+    <h1 class="name-header" onclick="startMatrix()">Rayan</h1>
+    <div class="timer-card"><p style="font-size:12px;opacity:0.7;">مُنذُ أنْ أشرقتِ في عُمري ❤️</p><div id="timer" style="font-size:19px;font-weight:bold;"></div></div>
+    <div class="btn-list">
+        <button class="main-btn btn-gold" onclick="magicMoment()"><i class="fas fa-wand-sparkles"></i> بَوْحُ ℛ𝒶𝓎𝒶𝓃</button>
+        <button class="main-btn" onclick="spawnGlobalLove()"><i class="fas fa-globe"></i> لُغَاتُ العِشْق</button>
+        <button class="main-btn" onclick="togglePlayer()"><i class="fas fa-music"></i> تَرَانِيمُنَا</button>
+        <button class="main-btn" onclick="document.getElementById('up').click()"><i class="fas fa-plus"></i> خُلُودُ الذِّكْرَى</button>
+    </div>
+    <input type="file" id="up" hidden multiple accept="image/*" onchange="handleUpload(this)">
+    <div class="album-section"><h3 style="color:var(--gold);font-size:14px;text-align:right;">مَعرضُ الذكريات ✨</h3><div class="album-grid" id="albumGrid"></div></div>
+  </div>
+
+  <div class="music-ui" id="musicPlayerUI">
+    <div style="color:var(--gold);font-weight:bold;margin-bottom:10px;" id="trackName">أغنية 1</div>
+    <div class="progress-container" id="pCont"><div class="progress-bar" id="progressBar"></div></div>
+    <div style="display:flex;justify-content:center;gap:25px;color:#fff;font-size:24px;margin:15px 0;">
+        <i class="fas fa-backward" onclick="prevTrack()"></i>
+        <i class="fas fa-rotate-left" onclick="changeTime(-10)"></i>
+        <i class="fas fa-play" id="playBtn" onclick="togglePlay()"></i>
+        <i class="fas fa-rotate-right" onclick="changeTime(10)"></i>
+        <i class="fas fa-forward" onclick="nextTrack()"></i>
+    </div>
+    <button class="main-btn" onclick="togglePlayer()" style="margin-top:15px;border:none;">إغلاق</button>
+  </div>
+  <audio id="audioEl"></audio>
+</div>
+
+<script>
+const START_DATE = "2025-07-22 00:00:00";
+const audio = document.getElementById('audioEl');
+const playlist = [
+  { name:"أغنية 1", src:"songs/song1.mp3" },
+  { name:"أغنية 2", src:"songs/song2.mp3" },
+  /*{ name:"أغنية 3", src:"songs/song3.mp3" }*/
+];
+let currentTrack = 0;
+
+// شاشة القفل
+function unlock(){
+  if(document.getElementById('pass').value.toLowerCase()==='rayan'){
+    document.getElementById('lockScreen').classList.add('unlocked');
+    document.getElementById('mainPage').style.display='flex';
+    setInterval(updateTimer,1000);
+    loadSavedPhotos();
+    loadTrack(currentTrack);
+  } else alert("كلمة السر خاطئة!");
+}
+
+// عداد الحب
+function updateTimer(){
+  const diff=new Date()-new Date(START_DATE);
+  const d=Math.floor(diff/86400000),h=Math.floor((diff/3600000)%24),m=Math.floor((diff/60000)%60),s=Math.floor((diff/1000)%60);
+  document.getElementById('timer').innerText=`${d} يوم و ${h}:${m}:${s}`;
+}
+
+// الصور
+function handleUpload(input){Array.from(input.files).forEach(file=>{const reader=new FileReader();reader.onload=e=>{addPhotoToGrid(e.target.result);savePhotoLocally(e.target.result)};reader.readAsDataURL(file);});}
+function addPhotoToGrid(src){const div=document.createElement('div');div.className='photo-card';div.innerHTML=`<img src="${src}"><button class="del-btn" onclick="removePhoto(this,'${src}')">X</button>`;document.getElementById('albumGrid').prepend(div);}
+function savePhotoLocally(src){let photos=JSON.parse(localStorage.getItem('rayan_photos')||'[]');photos.push(src);try{localStorage.setItem('rayan_photos',JSON.stringify(photos));}catch(e){console.log("Full");}}
+function loadSavedPhotos(){let photos=JSON.parse(localStorage.getItem('rayan_photos')||'[]');photos.forEach(src=>addPhotoToGrid(src));}
+function removePhoto(btn,src){btn.parentElement.remove();let photos=JSON.parse(localStorage.getItem('rayan_photos')||'[]');localStorage.setItem('rayan_photos',JSON.stringify(photos.filter(p=>p!==src)));}
+
+// الموسيقى
+function loadTrack(i){currentTrack=i;audio.src=playlist[i].src;document.getElementById("trackName").innerText=playlist[i].name;/*audio.play();*/document.getElementById("playBtn").className="fas fa-play";}
+function togglePlayer(){document.getElementById('musicPlayerUI').classList.toggle('open');}
+function togglePlay(){if(audio.paused) audio.play(); else audio.pause(); document.getElementById('playBtn').className=audio.paused?'fas fa-play':'fas fa-pause';}
+function nextTrack(){loadTrack((currentTrack+1)%playlist.length);}
+function prevTrack(){loadTrack((currentTrack-1+playlist.length)%playlist.length);}
+function changeTime(t){audio.currentTime+=t;}
+audio.ontimeupdate=()=>{document.getElementById('progressBar').style.width=(audio.currentTime/audio.duration)*100+'%';};
+document.getElementById('pCont').onclick=e=>{const rect=document.getElementById('pCont').getBoundingClientRect();audio.currentTime=((e.clientX-rect.left)/rect.width)*audio.duration;};
+
+// حب
+function magicMoment(){const b=document.createElement('div');b.className='love-bubble';b.style.left='50%';b.style.top='70%';b.innerText=["أحبكِ يا ريان 👑","وجودكِ حياة ✨","نبض قلبي ريان 🥰","❥ نبضُ قلبي ريان 🥰","❥ heartbeat rayan 🥰","✿ روحي ريتن 🤍","✿ my soul rayan 🤍","❣ قلبي ريان 💕","❣ my heart rayan 💕","☾ دنيتي ريان 🌍","☾ my world rayan 🌍","❀ راحتي ريتن 🌸","❀ my comfort rayan 🌸","✦ نور عيوني ريان ✨","✦ light of my eyes rayan ✨","♡ سعادتي ريتن 💫","♡ my happiness rayan 💫","∞ قدري ريان ♾️","∞ my destiny rayan ♾️","❥ حبي الأبدي ريتن 💍","❥ my eternal love rayan 💍"][Math.floor(Math.random()*21)];document.body.appendChild(b);setTimeout(()=>b.remove(),3500);}
+function spawnGlobalLove(){const l=["أحبك","I Love You","Je t'aime","Te amo","Ich liebe dich","Seni seviyorum","Я тебя люблю"];for(let i=0;i<12;i++){setTimeout(()=>{const s=document.createElement('div');s.className='global-love';s.style.left=(Math.random()*70+15)+'%';s.style.top=(Math.random()*70+15)+'%';s.innerText=l[Math.floor(Math.random()*l.length)];document.body.appendChild(s);setTimeout(()=>s.remove(),2000);},i*150);}}
+
+// ماتريكس 10 ثوان
+function startMatrix(){
+  const c=document.getElementById('matrixCanvas');
+  const h=document.getElementById('heartText');
+  c.style.opacity='1'; h.style.display='block';
+  const ctx=c.getContext('2d');
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  const letters="RAYAN0123456789!@#$%^&*()".split('');
+  const fontSize=16;
+  const columns=Math.floor(c.width/fontSize);
+  const drops=[];
+  for(let i=0;i<columns;i++) drops[i]=Math.random()*c.height;
+  const interval=setInterval(()=>{
+    ctx.fillStyle="rgba(0,0,0,0.05)"; ctx.fillRect(0,0,c.width,c.height);
+    ctx.fillStyle="#0F0"; ctx.font=fontSize+"px monospace";
+    for(let i=0;i<columns;i++){
+      const text=letters[Math.floor(Math.random()*letters.length)];
+      ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+      if(drops[i]*fontSize>c.height && Math.random()>0.975) drops[i]=0;
+      drops[i]+=1;
+    }
+  },50);
+  setTimeout(()=>{clearInterval(interval); c.style.opacity='0'; h.style.display='none';},10000);
+}
+</script>
+</body>
+</html>
